@@ -3,6 +3,22 @@
 import { MouseEvent, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 
+const FONT_SIZE_OPTIONS = [12, 14, 16, 18, 20, 24, 28, 32];
+const FONT_SIZE_VALUES = new Set(FONT_SIZE_OPTIONS.map((size) => `${size}px`));
+const CUSTOM_LINE_HEIGHT = "1.4";
+const EDITABLE_BLOCKS = [
+  "p",
+  "h1",
+  "h2",
+  "h3",
+  "h4",
+  "h5",
+  "h6",
+  "li",
+  "blockquote",
+  "div",
+];
+
 const ALLOWED_TAGS = new Set([
   "a",
   "b",
@@ -46,6 +62,27 @@ const BLOCK_TAGS = new Set([
 const BOLD_WEIGHT_PATTERN = /^(?:bold|bolder|[6-9]00)$/i;
 const ITALIC_STYLE_PATTERN = /^(?:italic|oblique)$/i;
 
+const getCustomFontSize = (element: HTMLElement): string | null => {
+  const value = (element.style?.fontSize || "")
+    .trim()
+    .toLowerCase()
+    .replace(/\s+/g, "");
+  return FONT_SIZE_VALUES.has(value) ? value : null;
+};
+
+const getCustomLineHeight = (element: HTMLElement): string | null => {
+  const value = (element.style?.lineHeight || "").trim();
+  return value === CUSTOM_LINE_HEIGHT ? CUSTOM_LINE_HEIGHT : null;
+};
+
+const applyCustomFontStyles = (source: HTMLElement, target: HTMLElement) => {
+  const size = getCustomFontSize(source);
+  if (size) target.style.fontSize = size;
+
+  const lineHeight = getCustomLineHeight(source);
+  if (lineHeight) target.style.lineHeight = lineHeight;
+};
+
 interface AdminRichTextProps {
   value: string;
   onChange: (html: string) => void;
@@ -54,6 +91,7 @@ interface AdminRichTextProps {
 export default function AdminRichText({ value, onChange }: AdminRichTextProps) {
   const editorRef = useRef<HTMLDivElement>(null);
   const selectionRef = useRef<Range | null>(null);
+  const fontSizeSelectionRef = useRef<Range | null>(null);
 
   // Sincronizar contenido externo -> editor
   useEffect(() => {
@@ -80,6 +118,194 @@ export default function AdminRichText({ value, onChange }: AdminRichTextProps) {
 
     selection.removeAllRanges();
     selection.addRange(selectionRef.current);
+  };
+
+  const saveFontSizeSelection = () => {
+    saveSelection();
+    fontSizeSelectionRef.current = selectionRef.current
+      ? selectionRef.current.cloneRange()
+      : null;
+  };
+
+  const getEditableBlock = (node: Node): HTMLElement | null => {
+    const editor = editorRef.current;
+    let el: HTMLElement | null =
+      node.nodeType === Node.ELEMENT_NODE
+        ? (node as HTMLElement)
+        : node.parentElement;
+
+    while (el && el !== editor) {
+      if (EDITABLE_BLOCKS.includes(el.tagName.toLowerCase())) return el;
+      el = el.parentElement;
+    }
+
+    return null;
+  };
+
+  const findAncestorWithFontSize = (node: Node): HTMLElement | null => {
+    const editor = editorRef.current;
+    let el: HTMLElement | null =
+      node.nodeType === Node.ELEMENT_NODE
+        ? (node as HTMLElement)
+        : node.parentElement;
+
+    while (el && el !== editor) {
+      if (el.style?.fontSize) return el;
+      el = el.parentElement;
+    }
+
+    return null;
+  };
+
+  const clearFontSize = (el: HTMLElement) => {
+    el.style.removeProperty("font-size");
+    el.style.removeProperty("line-height");
+    if (!el.getAttribute("style")?.trim()) {
+      el.removeAttribute("style");
+    }
+  };
+
+  const stripFontSizeStyles = (root: ParentNode) => {
+    const elements: HTMLElement[] = [];
+    if (root instanceof HTMLElement) elements.push(root);
+    root.querySelectorAll("[style]").forEach((node) => {
+      if (node instanceof HTMLElement) elements.push(node);
+    });
+
+    elements.forEach((el) => {
+      if (el.style.fontSize || el.style.lineHeight) clearFontSize(el);
+    });
+
+    Array.from(root.querySelectorAll("span")).forEach((node) => {
+      const span = node as HTMLElement;
+      if (span.attributes.length === 0 && span.parentNode) {
+        const parent = span.parentNode;
+        while (span.firstChild) parent.insertBefore(span.firstChild, span);
+        parent.removeChild(span);
+      }
+    });
+  };
+
+  const applyFontSize = (px: number | null) => {
+    const editor = editorRef.current;
+    if (!editor) return;
+
+    editor.focus();
+
+    const selection = window.getSelection();
+    if (!selection) return;
+
+    if (fontSizeSelectionRef.current) {
+      selection.removeAllRanges();
+      selection.addRange(fontSizeSelectionRef.current);
+      fontSizeSelectionRef.current = null;
+    } else {
+      restoreSelection();
+    }
+
+    if (selection.rangeCount === 0) return;
+
+    const range = selection.getRangeAt(0);
+    if (!editor.contains(range.commonAncestorContainer)) return;
+
+    if (range.collapsed) {
+      const block = getEditableBlock(range.startContainer);
+      if (!block) return;
+
+      if (px === null) {
+        let el: HTMLElement | null =
+          range.startContainer.nodeType === Node.ELEMENT_NODE
+            ? (range.startContainer as HTMLElement)
+            : range.startContainer.parentElement;
+
+        while (el && el !== editor) {
+          if (el.style?.fontSize || el.style?.lineHeight) clearFontSize(el);
+          el = el.parentElement;
+        }
+      } else {
+        const target = findAncestorWithFontSize(range.startContainer) || block;
+        target.style.fontSize = `${px}px`;
+        target.style.lineHeight = "1.4";
+      }
+
+      saveSelection();
+      onChange(editor.innerHTML);
+      return;
+    }
+
+    const fragment = range.extractContents();
+    stripFontSizeStyles(fragment);
+
+    const blockElements = Array.from(
+      fragment.querySelectorAll(EDITABLE_BLOCKS.join(",")),
+    ).filter((node): node is HTMLElement => node instanceof HTMLElement);
+
+    if (blockElements.length > 0) {
+      if (px !== null) {
+        Array.from(fragment.childNodes).forEach((node) => {
+          if (node.nodeType !== Node.TEXT_NODE || !node.textContent?.trim()) {
+            return;
+          }
+
+          const span = document.createElement("span");
+          span.style.fontSize = `${px}px`;
+          span.style.lineHeight = "1.4";
+          fragment.replaceChild(span, node);
+          span.appendChild(node);
+        });
+
+        blockElements.forEach((el) => {
+          el.style.fontSize = `${px}px`;
+          el.style.lineHeight = "1.4";
+        });
+      }
+
+      const firstNode = fragment.firstChild;
+      const lastNode = fragment.lastChild;
+      range.insertNode(fragment);
+
+      if (firstNode && lastNode) {
+        const nextRange = document.createRange();
+        nextRange.setStartBefore(firstNode);
+        nextRange.setEndAfter(lastNode);
+        selection.removeAllRanges();
+        selection.addRange(nextRange);
+      }
+
+      saveSelection();
+      onChange(editor.innerHTML);
+      return;
+    }
+
+    const wrapper = document.createElement("span");
+    if (px !== null) {
+      wrapper.style.fontSize = `${px}px`;
+      wrapper.style.lineHeight = "1.4";
+    }
+    wrapper.appendChild(fragment);
+    range.insertNode(wrapper);
+
+    const firstChild = wrapper.firstChild;
+    const lastChild = wrapper.lastChild;
+    const parent = wrapper.parentNode;
+
+    if (px === null && parent) {
+      while (wrapper.firstChild) {
+        parent.insertBefore(wrapper.firstChild, wrapper);
+      }
+      parent.removeChild(wrapper);
+    }
+
+    if (firstChild && lastChild) {
+      const nextRange = document.createRange();
+      nextRange.setStartBefore(firstChild);
+      nextRange.setEndAfter(lastChild);
+      selection.removeAllRanges();
+      selection.addRange(nextRange);
+    }
+
+    saveSelection();
+    onChange(editor.innerHTML);
   };
 
   const exec = (cmd: string, value?: string) => {
@@ -249,6 +475,14 @@ export default function AdminRichText({ value, onChange }: AdminRichTextProps) {
       childNodes.forEach((child) => fragment.appendChild(child));
 
       let formattedNode: Node = fragment;
+
+      if (getCustomFontSize(element) || getCustomLineHeight(element)) {
+        const sizeWrapper = document.createElement("span");
+        applyCustomFontStyles(element, sizeWrapper);
+        sizeWrapper.appendChild(formattedNode);
+        formattedNode = sizeWrapper;
+      }
+
       const formats = getSemanticFormats(element);
       formats.forEach((formatTag) => {
         const wrapper = document.createElement(formatTag);
@@ -260,6 +494,7 @@ export default function AdminRichText({ value, onChange }: AdminRichTextProps) {
     }
 
     const sanitizedElement = document.createElement(outputTag);
+    applyCustomFontStyles(element, sanitizedElement);
 
     if (outputTag === "a") {
       const href = sanitizeHref(element.getAttribute("href") || "");
@@ -361,6 +596,32 @@ export default function AdminRichText({ value, onChange }: AdminRichTextProps) {
         >
           <u>U</u>
         </Button>
+        <div className="flex items-center gap-1">
+          <span className="text-[11px] text-gray-500">Tamaño</span>
+          <select
+            aria-label="Tamaño de letra"
+            className="h-8 rounded-md border bg-background px-2 text-xs"
+            defaultValue=""
+            onMouseDown={saveFontSizeSelection}
+            onChange={(e) => {
+              const next = e.currentTarget.value;
+              applyFontSize(
+                next && next !== "auto" ? Number(next) : null,
+              );
+              e.currentTarget.value = "";
+            }}
+          >
+            <option value="" disabled>
+              Tamaño
+            </option>
+            <option value="auto">Automático</option>
+            {FONT_SIZE_OPTIONS.map((size) => (
+              <option key={size} value={size}>
+                {size} px
+              </option>
+            ))}
+          </select>
+        </div>
         <span className="w-px h-6 bg-gray-200" />
         <Button
           type="button"
@@ -478,7 +739,8 @@ export default function AdminRichText({ value, onChange }: AdminRichTextProps) {
 
       <div className="text-[11px] text-gray-500">
         Pega contenido desde Word conservando negrita, cursiva, subrayado,
-        listas, títulos y enlaces. El tamaño y la fuente los maneja el front.
+        listas, títulos y enlaces. Usa el selector de tamaño para ajustar la
+        letra; la tipografía la define el front.
       </div>
     </div>
   );

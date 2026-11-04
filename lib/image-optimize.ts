@@ -97,6 +97,9 @@ export async function optimizeImageForUpload(
   if (!isSupportedImageFile(file)) {
     throw new Error("Formato no soportado. Usa JPG, PNG, WebP o AVIF.");
   }
+  if (String(file?.type || "").toLowerCase() === "image/avif") {
+    return file;
+  }
   if (typeof document === "undefined" || typeof window === "undefined") {
     return file;
   }

@@ -1170,6 +1170,7 @@ export default function NewPostPage() {
                 ref={fileInputRef}
                 type="file"
                 multiple
+                accept="image/jpeg,image/png,image/webp,image/avif"
                 className="sr-only"
                 onChange={(e) => {
                   const files = e.target.files;

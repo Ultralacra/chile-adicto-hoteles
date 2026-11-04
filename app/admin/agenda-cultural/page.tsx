@@ -419,7 +419,7 @@ export default function AdminAgendaCulturalPage() {
           <input
             className="sr-only"
             type="file"
-            accept="image/jpeg,image/png,image/webp"
+            accept="image/jpeg,image/png,image/webp,image/avif"
             onChange={(event) => {
               const file = event.target.files?.[0];
               if (file) void upload(file, onChange);

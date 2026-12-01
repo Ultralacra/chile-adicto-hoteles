@@ -92,7 +92,7 @@ export async function GET(req: Request) {
       .webp({ quality, effort: 4 })
       .toBuffer();
 
-    return new NextResponse(output, {
+    return new NextResponse(new Uint8Array(output), {
       status: 200,
       headers: {
         "Content-Type": "image/webp",

@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { withPublicCache } from "@/lib/public-cache";
 import { postSchema } from "@/lib/post-schema";
 import { normalizePost } from "@/lib/post-normalize";
 import { getCurrentSiteId } from "@/lib/site-utils";
@@ -329,7 +330,7 @@ async function fetchSinglePostBySlugAnySite(slug: string, select: string) {
 }
 
 // GET /api/posts/[slug]
-export async function GET(
+async function handleGet(
   _req: Request,
   { params }: { params: { slug: string } }
 ) {
@@ -874,3 +875,5 @@ export async function DELETE(
     return NextResponse.json({ error: "internal_error" }, { status: 500 });
   }
 }
+
+export const GET = withPublicCache(handleGet);

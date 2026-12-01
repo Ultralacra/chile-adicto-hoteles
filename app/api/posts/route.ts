@@ -1,5 +1,6 @@
 // Limpieza: reemplazo completo del archivo con implementación válida
 import { NextResponse } from "next/server";
+import { withPublicCache } from "@/lib/public-cache";
 import { postSchema } from "@/lib/post-schema";
 import { normalizePost } from "@/lib/post-normalize";
 import { getCurrentSiteId } from "@/lib/site-utils";
@@ -18,6 +19,59 @@ function getStableSearchParams(url: URL, omittedKeys: string[] = []): string {
   for (const key of omittedKeys) params.delete(key);
   params.sort();
   return params.toString();
+}
+
+// Mismo umbral que buildCardExcerpt (lib/utils.ts): basta con los párrafos que lo alcanzan.
+const CARD_EXCERPT_MIN_CHARS = 280;
+
+function trimCardDescription(paragraphs: unknown): string[] {
+  if (!Array.isArray(paragraphs)) return [];
+  const kept: string[] = [];
+  let length = 0;
+  for (const paragraph of paragraphs) {
+    const text = String(paragraph || "");
+    kept.push(text);
+    length += text
+      .replace(/<[^>]*>/g, "")
+      .replace(/&amp;/g, "&")
+      .replace(/&lt;/g, "<")
+      .replace(/&gt;/g, ">")
+      .replace(/&nbsp;/g, " ")
+      .replace(/\s+/g, " ")
+      .trim().length;
+    if (length >= CARD_EXCERPT_MIN_CHARS) break;
+  }
+  return kept;
+}
+
+function toCardLang(block: any) {
+  if (!block || typeof block !== "object") return block;
+  return {
+    name: block.name,
+    subtitle: block.subtitle,
+    category: block.category,
+    description: trimCardDescription(block.description),
+  };
+}
+
+function toCardView(post: any) {
+  const images = Array.isArray(post?.images) ? post.images.slice(0, 1) : [];
+  return {
+    slug: post?.slug,
+    site: post?.site,
+    categories: post?.categories,
+    featuredImage: post?.featuredImage,
+    images,
+    website: post?.website,
+    websitePublic: post?.websitePublic,
+    websitepublic: post?.websitepublic,
+    website_public: post?.website_public,
+    publicationStatus: post?.publicationStatus,
+    publishStartAt: post?.publishStartAt,
+    publishEndAt: post?.publishEndAt,
+    es: toCardLang(post?.es),
+    en: toCardLang(post?.en),
+  };
 }
 
 const HOME_FEED_EXCLUDED = new Set<string>([
@@ -330,7 +384,7 @@ async function fetchPostsWithPublicationFallback(pathWithSelectBase: string) {
   }
 }
 
-export async function GET(req: Request) {
+async function handleGet(req: Request) {
   try {
     const normalizeCategorySlug = (value: unknown) =>
       String(value || "")
@@ -547,6 +601,10 @@ export async function GET(req: Request) {
       ? (cachedPayload as any[]).slice(offset, offset + limit!)
       : cachedPayload;
 
+    if (url.searchParams.get("view") === "card" && Array.isArray(payload)) {
+      return NextResponse.json(payload.map(toCardView), { status: 200 });
+    }
+
     return NextResponse.json(payload, { status: 200 });
   } catch (err: any) {
     console.error("[GET /api/posts] error", err);
@@ -737,3 +795,5 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "bad_request" }, { status: 400 });
   }
 }
+
+export const GET = withPublicCache(handleGet);

@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { withPublicCache } from "@/lib/public-cache";
 import { z } from "zod";
 import {
   agendaDateInChile,
@@ -148,7 +149,7 @@ async function resolvePostId(siteId: string, postSlug: string, currentPostId?: s
   return postId;
 }
 
-export async function GET(req: Request) {
+async function handleGet(req: Request) {
   try {
     const url = new URL(req.url);
     const siteId = await getCurrentSiteId(req);
@@ -295,3 +296,5 @@ export async function DELETE(req: Request) {
     return adminResponseError(error);
   }
 }
+
+export const GET = withPublicCache(handleGet);

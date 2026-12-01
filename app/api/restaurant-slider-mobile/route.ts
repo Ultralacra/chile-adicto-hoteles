@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { withPublicCache } from "@/lib/public-cache";
 import { promises as fs } from "fs";
 import path from "path";
 import {
@@ -18,7 +19,7 @@ function isImage(filename: string) {
   return !!ext && ["jpg", "jpeg", "png", "webp", "gif", "avif"].includes(ext);
 }
 
-export async function GET() {
+async function handleGet() {
   try {
     const payload = await getCachedServerData(
       "restaurant-slider-mobile:public",
@@ -87,3 +88,5 @@ export async function PUT(req: Request) {
     return NextResponse.json({ ok: false, message: String(e?.message || e) }, { status: 400 });
   }
 }
+
+export const GET = withPublicCache(handleGet);

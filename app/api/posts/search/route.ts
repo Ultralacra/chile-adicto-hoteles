@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { withPublicCache } from "@/lib/public-cache";
 import { isPostCurrentlyPublished } from "@/lib/post-publication";
 import { ensureLegacyPostShape } from "@/lib/post-response-shape";
 import { getCurrentSiteId } from "@/lib/site-utils";
@@ -55,7 +56,7 @@ async function anonRest(path: string) {
 }
 
 // GET /api/posts/search?q=...&limit=30
-export async function GET(req: Request) {
+async function handleGet(req: Request) {
   const url = new URL(req.url);
   const q = String(url.searchParams.get("q") || "").trim().toLowerCase();
   const limit = Math.min(Math.max(Number(url.searchParams.get("limit") || 50) || 50, 5), 100);
@@ -163,3 +164,5 @@ export async function GET(req: Request) {
 
   return NextResponse.json({ items: mapped.slice(0, 50) }, { status: 200 });
 }
+
+export const GET = withPublicCache(handleGet);

@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { withPublicCache } from "@/lib/public-cache";
 import { isPostCurrentlyPublished } from "@/lib/post-publication";
 import { getCurrentSiteId } from "@/lib/site-utils";
 import { ensureLegacyPostShape } from "@/lib/post-response-shape";
@@ -135,7 +136,7 @@ async function fetchWithPublicationFallback(pathWithSelectBase: string) {
 }
 
 // GET /api/posts/by-category/[slug]
-export async function GET(req: Request, { params }: { params: { slug: string } }) {
+async function handleGet(req: Request, { params }: { params: { slug: string } }) {
   try {
     const normalizeCategorySlug = (value: unknown) =>
       String(value || "")
@@ -205,3 +206,5 @@ export async function GET(req: Request, { params }: { params: { slug: string } }
     return NextResponse.json({ error: "internal_error" }, { status: 500 });
   }
 }
+
+export const GET = withPublicCache(handleGet);

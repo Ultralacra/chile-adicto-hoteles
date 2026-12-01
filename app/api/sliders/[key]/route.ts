@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { withPublicCache } from "@/lib/public-cache";
 import { adminAuthResponse, requireSuperadmin } from "@/lib/server-auth";
 import { getCurrentSiteId } from "@/lib/site-utils";
 import {
@@ -76,7 +77,7 @@ type SliderItem = {
 	lang?: string | null;
 };
 
-export async function GET(req: Request, { params }: { params: Promise<{ key: string }> }) {
+async function handleGet(req: Request, { params }: { params: Promise<{ key: string }> }) {
 	try {
 		const siteId = await getCurrentSiteId(req);
 		const ctx = (await (params as any)) as { key?: string };
@@ -185,3 +186,4 @@ export async function PUT(req: Request, { params }: { params: Promise<{ key: str
 	}
 }
 
+export const GET = withPublicCache(handleGet);

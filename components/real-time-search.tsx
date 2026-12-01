@@ -178,6 +178,10 @@ export function RealTimeSearch({ className }: { className?: string }) {
                       <img
                         src={getStorageImageUrl(r.featuredImage, 80)}
                         alt=""
+                        loading="lazy"
+                        decoding="async"
+                        width={40}
+                        height={40}
                         className="w-10 h-10 object-cover rounded"
                       />
                     )}

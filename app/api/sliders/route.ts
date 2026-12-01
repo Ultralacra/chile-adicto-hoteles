@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { withPublicCache } from "@/lib/public-cache";
 import { getCurrentSiteId } from "@/lib/site-utils";
 import { adminAuthResponse, requireSuperadmin } from "@/lib/server-auth";
 
@@ -58,7 +59,7 @@ async function supabaseRest(path: string, init?: RequestInit, mode: "anon" | "se
   return res.json();
 }
 
-export async function GET(req: Request) {
+async function handleGet(req: Request) {
   try {
     const url = new URL(req.url);
     if (url.searchParams.has("adminSite")) await requireSuperadmin(req);
@@ -95,3 +96,5 @@ export async function GET(req: Request) {
     return NextResponse.json({ sets: [], error: String(err?.message || err) }, { status: 500 });
   }
 }
+
+export const GET = withPublicCache(handleGet);

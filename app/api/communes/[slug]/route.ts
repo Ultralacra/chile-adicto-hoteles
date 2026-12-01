@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { withPublicCache } from "@/lib/public-cache";
 import { ensureLegacyPostShape } from "@/lib/post-response-shape";
 import { isPostCurrentlyPublished } from "@/lib/post-publication";
 import { getCurrentSiteId } from "@/lib/site-utils";
@@ -56,7 +57,7 @@ async function serviceRest(path: string, init?: RequestInit) {
   return res.json();
 }
 
-export async function GET(_req: Request, { params }: { params: any }) {
+async function handleGet(_req: Request, { params }: { params: any }) {
   try {
     const siteId = await getCurrentSiteId(_req);
     const ctx = (await (params as any)) as { slug?: string };
@@ -219,3 +220,5 @@ export async function DELETE(req: Request, { params }: { params: any }) {
     return NextResponse.json({ ok: false, message: msg }, { status: 400 });
   }
 }
+
+export const GET = withPublicCache(handleGet);

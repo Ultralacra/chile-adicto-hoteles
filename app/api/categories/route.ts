@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { withPublicCache } from "@/lib/public-cache";
 import { getCurrentSiteId } from "@/lib/site-utils";
 import {
   getCachedServerData,
@@ -73,7 +74,7 @@ function normalizeSlug(input: string) {
 // Query params:
 // - nav=1: (front) filtra solo show_in_menu=true (si existe la columna)
 // - includeHidden=1: (admin) incluye también ocultas
-export async function GET(req: Request) {
+async function handleGet(req: Request) {
   try {
     const siteId = await getCurrentSiteId(req);
     const url = new URL(req.url);
@@ -250,3 +251,5 @@ export async function DELETE(req: Request) {
     return NextResponse.json({ ok: false, message: msg }, { status: 400 });
   }
 }
+
+export const GET = withPublicCache(handleGet);

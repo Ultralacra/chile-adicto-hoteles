@@ -561,6 +561,9 @@ export function HeroSlider({
                         <img
                           src={image}
                           alt={`Slide ${index + 1}`}
+                          loading={index === 0 ? "eager" : "lazy"}
+                          fetchPriority={index === 0 ? "high" : "auto"}
+                          decoding="async"
                           className={imageClassName(desktopImageClassName)}
                         />
                       ) : (
@@ -568,6 +571,9 @@ export function HeroSlider({
                         <img
                           src={image}
                           alt={`Slide ${index + 1}`}
+                          loading={index === 0 ? "eager" : "lazy"}
+                          fetchPriority={index === 0 ? "high" : "auto"}
+                          decoding="async"
                           className={imageClassName(desktopImageClassName)}
                         />
                       )}
@@ -579,6 +585,9 @@ export function HeroSlider({
                         <img
                           src={image}
                           alt={`Slide ${index + 1}`}
+                          loading={index === 0 ? "eager" : "lazy"}
+                          fetchPriority={index === 0 ? "high" : "auto"}
+                          decoding="async"
                           className={imageClassName(desktopImageClassName)}
                         />
                       ) : (
@@ -586,6 +595,9 @@ export function HeroSlider({
                         <img
                           src={image}
                           alt={`Slide ${index + 1}`}
+                          loading={index === 0 ? "eager" : "lazy"}
+                          fetchPriority={index === 0 ? "high" : "auto"}
+                          decoding="async"
                           className={imageClassName(desktopImageClassName)}
                         />
                       )}

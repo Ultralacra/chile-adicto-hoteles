@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { withPublicCache } from "@/lib/public-cache";
 import { promises as fs } from "fs";
 import path from "path";
 import { adminAuthResponse, requireSuperadmin } from "@/lib/server-auth";
@@ -7,7 +8,7 @@ export const runtime = "nodejs";
 
 const filePath = () => path.join(process.cwd(), "public", "imagenes-slider", "manifest.json");
 
-export async function GET() {
+async function handleGet() {
   try {
     const txt = await fs.readFile(filePath(), "utf-8");
     const json = JSON.parse(txt);
@@ -35,3 +36,5 @@ export async function PUT(req: Request) {
     return NextResponse.json({ ok: false, message: String(e?.message || e) }, { status: 400 });
   }
 }
+
+export const GET = withPublicCache(handleGet);

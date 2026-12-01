@@ -1,6 +1,6 @@
 import { memo } from "react";
-import Image from "next/image";
 import Link from "next/link";
+import { CardImage } from "@/components/card-image";
 import { hasPostPublicationEnded } from "@/lib/post-publication";
 import { getStorageImageUrl } from "@/lib/supabase-storage";
 
@@ -75,12 +75,10 @@ function HotelCardComponent({
     <article className="group cursor-pointer flex flex-col h-full gap-3">
       {/* Image Container */}
       <div className={`relative ${imageContainerClass} overflow-hidden`}>
-        <Image
-          src={getStorageImageUrl(image, 800)}
+        <CardImage
+          src={getStorageImageUrl(image)}
           alt={name}
-          fill
           sizes="(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 33vw"
-          unoptimized
           priority={imagePriority}
           className={`object-cover transition-transform duration-300 group-hover:scale-105 ${
             isExpired ? "grayscale" : ""
@@ -101,6 +99,8 @@ function HotelCardComponent({
               <img
                 src="/favicon.svg"
                 alt="icon"
+                loading="lazy"
+                decoding="async"
                 style={{ width: 41, height: 50 }}
               />
             </div>

@@ -1426,8 +1426,8 @@ export default function CategoryPage({ params }: { params: any }) {
             </div>
           )}
 
-          {/* Slider de restaurantes: solo en página principal (sin filtro tipo) */}
-          {isRestaurantsPage && !tipoParam && (
+          {/* Slider de restaurantes: solo en página principal (sin filtro tipo ni comuna) */}
+          {isRestaurantsPage && !tipoParam && !comunaParam && (
             <div className="py-2">
               <div className="w-full overflow-hidden mb-0">
                 <HeroSlider
@@ -1544,7 +1544,7 @@ export default function CategoryPage({ params }: { params: any }) {
           ) : isRestaurantOrBarsPage ? (
             <div className="mt-4 space-y-5">
               {/* Banners de restaurantes y bares */}
-              {isRestaurantsPage && !tipoParam && (
+              {isRestaurantsPage && !tipoParam && !comunaParam && (
                 <div className="grid grid-cols-1 gap-5 md:grid-cols-3 md:grid-rows-2">
                   <div className="flex items-center justify-center overflow-hidden bg-black md:col-span-2 md:row-start-1">
                     <ManagedBanner

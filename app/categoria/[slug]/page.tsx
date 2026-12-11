@@ -1319,12 +1319,13 @@ export default function CategoryPage({ params }: { params: any }) {
             </div>
           )}
 
-          {/* En Monumentos Nacionales, Cafés, ICONOS, Parques, Cultura y La Ruta Toyota: banner largo bajo el menú, luego posts */}
+          {/* En Monumentos Nacionales, Cafés, ICONOS, Parques, Cultura, Sorpresas Urbanas y La Ruta Toyota: banner largo bajo el menú, luego posts */}
           {(slug === "monumentos-nacionales" ||
             slug === "cafes" ||
             slug === "iconos" ||
             slug === "parques" ||
             slug === "museos" ||
+            slug === "sorpresas-urbanas" ||
             slug === "la-ruta-toyota") && (
             <div className="w-full mt-2">
               <BottomHomeBanner
@@ -1333,7 +1334,9 @@ export default function CategoryPage({ params }: { params: any }) {
                     ? "/cafes"
                     : slug === "monumentos-nacionales"
                       ? "/monumentos-nacionales"
-                      : "/categoria/la-ruta-toyota"
+                      : slug === "sorpresas-urbanas"
+                        ? "/categoria/sorpresas-urbanas"
+                        : "/categoria/la-ruta-toyota"
                 }
                 desktopKey={
                   slug === "cafes"
@@ -1346,10 +1349,32 @@ export default function CategoryPage({ params }: { params: any }) {
                           ? "category-parques"
                           : slug === "museos"
                             ? "category-cultura"
-                            : "category-toyota"
+                            : slug === "sorpresas-urbanas"
+                              ? "Categoría sopresas urbanas"
+                              : "category-toyota"
                 }
-                mobileKey={slug === "cafes" ? "category-cafes" : undefined}
-                mobileItemIndex={slug === "cafes" ? 1 : undefined}
+                mobileKey={
+                  slug === "cafes"
+                    ? "category-cafes"
+                    : slug === "iconos"
+                      ? "category-iconos"
+                      : slug === "parques"
+                        ? "category-parques"
+                        : slug === "museos"
+                          ? "category-cultura"
+                          : slug === "sorpresas-urbanas"
+                            ? "Categoría sopresas urbanas"
+                            : undefined
+                }
+                mobileItemIndex={
+                  slug === "cafes" ||
+                  slug === "iconos" ||
+                  slug === "parques" ||
+                  slug === "museos" ||
+                  slug === "sorpresas-urbanas"
+                    ? 1
+                    : undefined
+                }
                 src={
                   slug === "cafes"
                     ? "/bannerHome/BANNER DESKTOP 50 CAFES.webp"
@@ -1361,21 +1386,28 @@ export default function CategoryPage({ params }: { params: any }) {
                           ? "/sliderHome/PARQUES.png"
                           : slug === "museos"
                             ? "/bannercultura/BANNER LA RUTA DE LA CULTURA.webp"
-                            : "/bannerstoyota/BANNER LA RUTA TOYOTA.webp"
+                            : slug === "sorpresas-urbanas"
+                              ? "https://xtctddbjwmmeirjltatm.supabase.co/storage/v1/object/public/public/uploads/santiagoadicto/2026/12/1797019561340-BANNER-LA-RUTA-SOPRESAS-URBANAS.avif"
+                              : "/bannerstoyota/BANNER LA RUTA TOYOTA.webp"
                 }
                 mobileSrc={
                   slug === "monumentos-nacionales"
                     ? undefined
                     : slug === "iconos"
-                      ? "/bannerstoyota/BANNER LA RUTA TOYOTA ICONOS.png"
+                      ? "https://xtctddbjwmmeirjltatm.supabase.co/storage/v1/object/public/public/uploads/santiagoadicto/2026/12/1797030764473-BANNER-MOVIL-LA-RUTA-DE-LOS-ICONOS.png"
                       : slug === "parques"
-                        ? "/sliderHome/PARQUES.png"
+                        ? "https://xtctddbjwmmeirjltatm.supabase.co/storage/v1/object/public/public/uploads/santiagoadicto/2026/12/1797030763443-BANNER-MOVIL-RUTA-DE-LOS-PARQUES.png"
                         : slug === "museos"
-                          ? "/bannercultura/BANNER LA RUTA DE LA CULTURA.webp"
-                          : "/bannerstoyota/BANNER LA RUTA TOYOTA.webp"
+                          ? "https://xtctddbjwmmeirjltatm.supabase.co/storage/v1/object/public/public/uploads/santiagoadicto/2026/12/1797030762415-BANNER-MOVIL-LA-RUTA-DE-LA-CULTURA.png"
+                          : slug === "sorpresas-urbanas"
+                            ? "https://xtctddbjwmmeirjltatm.supabase.co/storage/v1/object/public/public/uploads/santiagoadicto/2026/12/1797030760460-BANNER-MOVIL-LA-RUTA-SOPRESAS-URBANAS.png"
+                            : "/bannerstoyota/BANNER LA RUTA TOYOTA.webp"
                 }
                 hideFallbackWhileLoading={
-                  slug === "parques" || slug === "museos"
+                  slug === "parques" ||
+                  slug === "museos" ||
+                  slug === "iconos" ||
+                  slug === "sorpresas-urbanas"
                 }
                 alt={
                   slug === "cafes"
@@ -1386,7 +1418,9 @@ export default function CategoryPage({ params }: { params: any }) {
                         ? "Iconos"
                         : slug === "museos"
                           ? "La Ruta de la Cultura"
-                          : "La Ruta Toyota"
+                          : slug === "sorpresas-urbanas"
+                            ? "Sorpresas Urbanas"
+                            : "La Ruta Toyota"
                 }
               />
             </div>

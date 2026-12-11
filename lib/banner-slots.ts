@@ -158,6 +158,16 @@ export const BANNER_SLOT_DEFINITIONS: BannerSlotDefinition[] = [
     groupId: "santiago-category-top-restaurantes",
   },
   {
+    // Key real en Supabase (creada en admin; conservar typo "sopresas").
+    key: "Categoría sopresas urbanas",
+    label: "Categoría sopresas urbanas",
+    location: "Categorías",
+    device: "responsive",
+    kind: "slider",
+    sites: ["santiagoadicto"],
+    groupId: "santiago-category-sorpresas-urbanas",
+  },
+  {
     key: "restaurants-main",
     label: "Restaurantes - bloque principal",
     location: "Restaurantes",

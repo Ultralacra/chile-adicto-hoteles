@@ -116,6 +116,10 @@ export function HotelDetail({
   const isCulturaPost =
     normalizedCategories.includes("museos") ||
     normalizedCategories.includes("cultura");
+  const isSorpresasUrbanasPost =
+    normalizedCategories.includes("sorpresas-urbanas") ||
+    normalizedCategories.includes("tiendas") ||
+    normalizedCategories.includes("tienda");
   const isBaresPost = normalizedCategories.includes("bares");
   const isRestaurantesPost =
     normalizedCategories.includes("restaurantes") ||
@@ -167,10 +171,15 @@ export function HotelDetail({
       isToyotaPost ||
       isIconosFinal ||
       isParquesPost ||
-      isCulturaPost,
+      isCulturaPost ||
+      isSorpresasUrbanasPost,
   );
   const showToyotaCards =
-    isToyotaPost || isIconosFinal || isParquesPost || isCulturaPost;
+    isToyotaPost ||
+    isIconosFinal ||
+    isParquesPost ||
+    isCulturaPost ||
+    isSorpresasUrbanasPost;
 
   const showCategoryBanner =
     !hideBanners &&
@@ -183,7 +192,8 @@ export function HotelDetail({
       isToyotaPost ||
       isIconosFinal ||
       isParquesPost ||
-      isCulturaPost);
+      isCulturaPost ||
+      isSorpresasUrbanasPost);
   // La galería NO debe incluir la imagen de portada. Si hay imágenes de galería, usamos solo esas.
   // Si NO hay imágenes de galería, mostramos la portada como único slide.
   const allImages =
@@ -675,11 +685,13 @@ export function HotelDetail({
                     ? "/cafes"
                     : isCulturaPost
                       ? "/museos"
-                      : isToyotaPost || isIconosFinal || isParquesPost
-                        ? "/categoria/la-ruta-toyota"
-                        : isMonumentosPost
-                          ? "/monumentos-nacionales"
-                          : agendaBanner?.href || "/categoria/agenda-cultural"
+                      : isSorpresasUrbanasPost
+                        ? "/categoria/sorpresas-urbanas"
+                        : isToyotaPost || isIconosFinal || isParquesPost
+                          ? "/categoria/la-ruta-toyota"
+                          : isMonumentosPost
+                            ? "/monumentos-nacionales"
+                            : agendaBanner?.href || "/categoria/agenda-cultural"
               }
               desktopKey={
                 isTopRestaurantsPost
@@ -692,23 +704,40 @@ export function HotelDetail({
                         ? "category-parques"
                         : isCulturaPost
                           ? "post-cultura"
-                          : isToyotaPost
-                            ? "post-toyota"
-                            : isMonumentosPost
-                              ? "post-monumentos"
-                              : isAgendaPost
-                                ? ""
-                                : undefined
+                          : isSorpresasUrbanasPost
+                            ? "Categoría sopresas urbanas"
+                            : isToyotaPost
+                              ? "post-toyota"
+                              : isMonumentosPost
+                                ? "post-monumentos"
+                                : isAgendaPost
+                                  ? ""
+                                  : undefined
               }
               mobileKey={
                 isTopRestaurantsPost
                   ? "post-top-restaurants"
                   : isCafesPost
                     ? "post-cafes"
-                    : undefined
+                    : isIconosFinal
+                      ? "post-iconos"
+                      : isParquesPost
+                        ? "category-parques"
+                        : isCulturaPost
+                          ? "post-cultura"
+                          : isSorpresasUrbanasPost
+                            ? "Categoría sopresas urbanas"
+                            : undefined
               }
               mobileItemIndex={
-                isTopRestaurantsPost || isCafesPost ? 1 : undefined
+                isTopRestaurantsPost ||
+                isCafesPost ||
+                isIconosFinal ||
+                isParquesPost ||
+                isCulturaPost ||
+                isSorpresasUrbanasPost
+                  ? 1
+                  : undefined
               }
               src={
                 isTopRestaurantsPost
@@ -721,30 +750,39 @@ export function HotelDetail({
                         ? "/bannerstoyota/BANNER LA RUTA TOYOTA.webp"
                         : isCulturaPost
                           ? "/bannercultura/BANNER LA RUTA DE LA CULTURA.webp"
-                          : isMonumentosPost
-                            ? "/bannerHome/BANNER MONUMENTOS.svg"
-                            : isAgendaPost
-                              ? agendaBanner!.src
-                              : isParquesPost
-                                ? "/sliderHome/PARQUES.png"
-                                : "/bannersagenda/BANER AGENDA HEADER.webp"
+                          : isSorpresasUrbanasPost
+                            ? "https://xtctddbjwmmeirjltatm.supabase.co/storage/v1/object/public/public/uploads/santiagoadicto/2026/12/1797019561340-BANNER-LA-RUTA-SOPRESAS-URBANAS.avif"
+                            : isMonumentosPost
+                              ? "/bannerHome/BANNER MONUMENTOS.svg"
+                              : isAgendaPost
+                                ? agendaBanner!.src
+                                : isParquesPost
+                                  ? "/sliderHome/PARQUES.png"
+                                  : "/bannersagenda/BANER AGENDA HEADER.webp"
               }
               mobileSrc={
                 isIconosFinal
-                  ? "/bannerstoyota/BANNER LA RUTA TOYOTA ICONOS.png"
-                  : isToyotaPost || isParquesPost
-                    ? "/bannerstoyota/BANNER LA RUTA TOYOTA.webp"
+                  ? "https://xtctddbjwmmeirjltatm.supabase.co/storage/v1/object/public/public/uploads/santiagoadicto/2026/12/1797030764473-BANNER-MOVIL-LA-RUTA-DE-LOS-ICONOS.png"
+                  : isParquesPost
+                    ? "https://xtctddbjwmmeirjltatm.supabase.co/storage/v1/object/public/public/uploads/santiagoadicto/2026/12/1797030763443-BANNER-MOVIL-RUTA-DE-LOS-PARQUES.png"
                     : isCulturaPost
-                      ? "/bannercultura/BANNER LA RUTA DE LA CULTURA.webp"
-                      : isMonumentosPost
-                        ? "/bannerHome/monumentos movil.png"
-                        : isAgendaPost
-                          ? agendaBanner?.mobileSrc
-                          : isParquesPost
-                            ? "/sliderHome/PARQUES.png"
-                            : undefined
+                      ? "https://xtctddbjwmmeirjltatm.supabase.co/storage/v1/object/public/public/uploads/santiagoadicto/2026/12/1797030762415-BANNER-MOVIL-LA-RUTA-DE-LA-CULTURA.png"
+                      : isSorpresasUrbanasPost
+                        ? "https://xtctddbjwmmeirjltatm.supabase.co/storage/v1/object/public/public/uploads/santiagoadicto/2026/12/1797030760460-BANNER-MOVIL-LA-RUTA-SOPRESAS-URBANAS.png"
+                        : isToyotaPost
+                          ? "/bannerstoyota/BANNER LA RUTA TOYOTA.webp"
+                          : isMonumentosPost
+                            ? "/bannerHome/monumentos movil.png"
+                            : isAgendaPost
+                              ? agendaBanner?.mobileSrc
+                              : undefined
               }
-              hideFallbackWhileLoading={isParquesPost || isCulturaPost}
+              hideFallbackWhileLoading={
+                isParquesPost ||
+                isCulturaPost ||
+                isIconosFinal ||
+                isSorpresasUrbanasPost
+              }
               alt={
                 isTopRestaurantsPost
                   ? "Top Restaurantes"
@@ -754,11 +792,13 @@ export function HotelDetail({
                       ? "Iconos"
                       : isCulturaPost
                         ? "La Ruta de la Cultura"
-                        : isToyotaPost || isParquesPost
-                          ? "La Ruta Toyota"
-                          : isMonumentosPost
-                            ? "Monumentos Nacionales"
-                            : agendaBanner?.alt || "Agenda Cultural"
+                        : isSorpresasUrbanasPost
+                          ? "Sorpresas Urbanas"
+                          : isToyotaPost || isParquesPost
+                            ? "La Ruta Toyota"
+                            : isMonumentosPost
+                              ? "Monumentos Nacionales"
+                              : agendaBanner?.alt || "Agenda Cultural"
               }
             />
           </div>

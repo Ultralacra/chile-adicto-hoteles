@@ -1545,43 +1545,56 @@ export default function CategoryPage({ params }: { params: any }) {
             <div className="mt-4 space-y-5">
               {/* Banners de restaurantes y bares */}
               {isRestaurantsPage && !tipoParam && (
-                <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
-                  <div className="grid grid-rows-2 gap-5 md:col-span-2">
-                    <div className="flex h-full items-center justify-center overflow-hidden bg-black">
-                      <ManagedBanner
-                        desktopKey="restaurants-main"
-                        mobileKey="restaurants-main"
-                        mobileItemIndex={1}
-                        href="/categoria/restaurantes?tipo=restaurantes"
-                        src="https://xtctddbjwmmeirjltatm.supabase.co/storage/v1/object/public/public/banners/santiagoadicto/bannerRestaurantes/BANER%20DESKTOP%2050%20RESTORANES.webp"
-                        mobileSrc="https://xtctddbjwmmeirjltatm.supabase.co/storage/v1/object/public/public/banners/santiagoadicto/bannerRestaurantes/BANER%20MOVIL%2050%20RESTORANES.webp"
-                        alt="50 restaurantes de Santiago"
-                        imageClassName="block h-auto w-full object-contain object-center md:h-full"
-                      />
-                    </div>
-                    <div className="flex h-full items-center justify-center overflow-hidden bg-black">
-                      <ManagedBanner
-                        desktopKey="bars-main"
-                        mobileKey="bars-main"
-                        mobileItemIndex={1}
-                        href="/categoria/bares"
-                        src="https://xtctddbjwmmeirjltatm.supabase.co/storage/v1/object/public/public/banners/santiagoadicto/bannerRestaurantes/BANER%20DESKTOP%2050%20BARES.webp"
-                        mobileSrc="https://xtctddbjwmmeirjltatm.supabase.co/storage/v1/object/public/public/banners/santiagoadicto/bannerRestaurantes/BANER%20MOVIL%2050%20BARES.webp"
-                        alt="50 bares de Santiago"
-                        imageClassName="block h-auto w-full object-contain object-center md:h-full"
-                      />
-                    </div>
+                <div className="grid grid-cols-1 gap-5 md:grid-cols-3 md:grid-rows-2">
+                  <div className="flex items-center justify-center overflow-hidden bg-black md:col-span-2 md:row-start-1">
+                    <ManagedBanner
+                      desktopKey="restaurants-main"
+                      mobileKey="restaurants-main"
+                      mobileItemIndex={1}
+                      href="/categoria/restaurantes?tipo=restaurantes"
+                      src="https://xtctddbjwmmeirjltatm.supabase.co/storage/v1/object/public/public/banners/santiagoadicto/bannerRestaurantes/BANER%20DESKTOP%2050%20RESTORANES.webp"
+                      mobileSrc="https://xtctddbjwmmeirjltatm.supabase.co/storage/v1/object/public/public/banners/santiagoadicto/bannerRestaurantes/BANER%20MOVIL%2050%20RESTORANES.webp"
+                      alt="50 restaurantes de Santiago"
+                      className="block h-full w-full"
+                      imageClassName="block h-auto w-full object-contain object-center md:h-full"
+                    />
                   </div>
-                  <div className="flex w-full cursor-pointer items-center justify-center overflow-hidden bg-black md:aspect-square md:h-full">
+                  <div className="flex cursor-pointer items-center justify-center overflow-hidden bg-black md:col-start-3 md:row-start-1">
                     <ManagedBanner
                       desktopKey="top-restaurants"
                       mobileKey="top-restaurants"
+                      itemIndex={1}
                       mobileItemIndex={1}
                       href="/categoria/toprestoranes"
-                      src="https://xtctddbjwmmeirjltatm.supabase.co/storage/v1/object/public/public/banners/santiagoadicto/bannerRestaurantes/BANER%20DESKTOP%2050%20BEST.webp"
-                      mobileSrc="https://xtctddbjwmmeirjltatm.supabase.co/storage/v1/object/public/public/banners/santiagoadicto/bannerRestaurantes/BANNER%20MOVIL%2050%20BEST.webp"
+                      src="https://xtctddbjwmmeirjltatm.supabase.co/storage/v1/object/public/public/uploads/santiagoadicto/2026/12/1797031676203-50-BEST-MOVIL-restaurante-08.png"
+                      mobileSrc="https://xtctddbjwmmeirjltatm.supabase.co/storage/v1/object/public/public/uploads/santiagoadicto/2026/12/1797031676203-50-BEST-MOVIL-restaurante-08.png"
                       alt="Top Restaurantes"
-                      imageClassName="block h-auto w-full object-contain object-center md:h-full md:object-cover"
+                      className="block h-full w-full"
+                      imageClassName="block h-full w-full object-cover object-center"
+                    />
+                  </div>
+                  <div className="flex items-center justify-center overflow-hidden bg-black md:col-span-2 md:row-start-2">
+                    <ManagedBanner
+                      desktopKey="bars-main"
+                      mobileKey="bars-main"
+                      mobileItemIndex={1}
+                      href="/categoria/bares"
+                      src="https://xtctddbjwmmeirjltatm.supabase.co/storage/v1/object/public/public/banners/santiagoadicto/bannerRestaurantes/BANER%20DESKTOP%2050%20BARES.webp"
+                      mobileSrc="https://xtctddbjwmmeirjltatm.supabase.co/storage/v1/object/public/public/banners/santiagoadicto/bannerRestaurantes/BANER%20MOVIL%2050%20BARES.webp"
+                      alt="50 bares de Santiago"
+                      className="block h-full w-full"
+                      imageClassName="block h-auto w-full object-contain object-center md:h-full"
+                    />
+                  </div>
+                  <div className="flex cursor-pointer items-center justify-center overflow-hidden bg-black md:col-start-3 md:row-start-2">
+                    <ManagedBanner
+                      desktopKey="restaurants-terrazas-san-cristobal"
+                      href="/categoria/terraza-san-cristobal"
+                      src="https://xtctddbjwmmeirjltatm.supabase.co/storage/v1/object/public/public/uploads/santiagoadicto/2026/12/1797031677382-TERRAZAS-SAN-CRISTOBAL-07.png"
+                      mobileSrc="https://xtctddbjwmmeirjltatm.supabase.co/storage/v1/object/public/public/uploads/santiagoadicto/2026/12/1797031677382-TERRAZAS-SAN-CRISTOBAL-07.png"
+                      alt="Terrazas San Cristóbal"
+                      className="block h-full w-full"
+                      imageClassName="block h-full w-full object-cover object-center"
                     />
                   </div>
                 </div>

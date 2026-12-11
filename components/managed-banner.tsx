@@ -219,13 +219,20 @@ export function ManagedBanner({
     />
   );
 
+  const hasLink = Boolean(resolvedHref && resolvedHref !== "#");
+  const wrapperClassName = className || "block w-full";
+
+  if (!hasLink) {
+    return <div className={wrapperClassName}>{images}</div>;
+  }
+
   if (openInNewTab) {
     return (
       <a
         href={resolvedHref}
         target="_blank"
         rel="noopener noreferrer"
-        className={className || "block w-full"}
+        className={wrapperClassName}
       >
         {images}
       </a>
@@ -233,7 +240,7 @@ export function ManagedBanner({
   }
 
   return (
-    <Link href={resolvedHref} className={className || "block w-full"}>
+    <Link href={resolvedHref} className={wrapperClassName}>
       {images}
     </Link>
   );

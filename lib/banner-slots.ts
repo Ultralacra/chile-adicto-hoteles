@@ -213,6 +213,15 @@ export const BANNER_SLOT_DEFINITIONS: BannerSlotDefinition[] = [
     groupId: "santiago-top-restaurants",
   },
   {
+    key: "restaurants-terrazas-san-cristobal",
+    label: "Restaurantes - Terrazas San Cristóbal",
+    location: "Restaurantes",
+    device: "responsive",
+    kind: "banner",
+    sites: ["santiagoadicto"],
+    groupId: "santiago-restaurants-terrazas",
+  },
+  {
     key: "post-toyota",
     label: "Post Toyota",
     location: "Detalle de post",

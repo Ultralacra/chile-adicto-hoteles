@@ -1252,6 +1252,12 @@ export default function CategoryPage({ params }: { params: any }) {
                       if (typeof window !== "undefined") {
                         sessionStorage.setItem("nav:direction", "back");
                       }
+                      // En restos con comuna: ir siempre al home de restaurantes
+                      // (no recorrer el historial de comunas con router.back).
+                      if (isRestaurantsPage && comunaParam) {
+                        router.push("/restaurantes");
+                        return;
+                      }
                       router.back();
                     }}
                     className="hover:opacity-80 transition-opacity"

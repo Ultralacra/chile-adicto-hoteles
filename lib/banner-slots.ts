@@ -158,6 +158,15 @@ export const BANNER_SLOT_DEFINITIONS: BannerSlotDefinition[] = [
     groupId: "santiago-category-top-restaurantes",
   },
   {
+    key: "category-terraza-san-cristobal",
+    label: "Categoría Terraza San Cristóbal",
+    location: "Categorías",
+    device: "responsive",
+    kind: "banner",
+    sites: ["santiagoadicto"],
+    groupId: "santiago-category-terraza-san-cristobal",
+  },
+  {
     // Key real en Supabase (creada en admin; conservar typo "sopresas").
     key: "Categoría sopresas urbanas",
     label: "Categoría sopresas urbanas",

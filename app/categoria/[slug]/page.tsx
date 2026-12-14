@@ -729,7 +729,11 @@ export default function CategoryPage({ params }: { params: any }) {
   const cleanedList = finalHotels.filter(
     (h: any) => String(h.slug) !== "w-santiago",
   );
-  const shouldSortAlphabetically = isRestaurantOrBarsPage || slug === "cafes";
+  const shouldSortAlphabetically =
+    isRestaurantOrBarsPage ||
+    slug === "cafes" ||
+    slug === "toprestoranes" ||
+    slug === "terraza-san-cristobal";
 
   const finalOrderedHotels = shouldSortAlphabetically
     ? cleanedList
@@ -1332,8 +1336,9 @@ export default function CategoryPage({ params }: { params: any }) {
                 desktopKey="category-terraza-san-cristobal"
                 mobileKey="category-terraza-san-cristobal"
                 mobileItemIndex={1}
-                src="https://xtctddbjwmmeirjltatm.supabase.co/storage/v1/object/public/public/uploads/santiagoadicto/2026/12/1797034356509-BANNER-DESKTOP-TERRAZA-SAN-CRISTOBAL.png"
-                mobileSrc="https://xtctddbjwmmeirjltatm.supabase.co/storage/v1/object/public/public/uploads/santiagoadicto/2026/12/1797034357546-BANNER-MOVIL-TERRAZA-SAN-CRISTOBAL.png"
+                src=""
+                mobileSrc=""
+                hideFallbackWhileLoading
                 alt="Terraza San Cristóbal"
               />
             </div>
